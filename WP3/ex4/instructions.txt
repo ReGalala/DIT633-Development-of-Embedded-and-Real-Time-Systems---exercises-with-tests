@@ -1,0 +1,29 @@
+EXERCISE 4: KEYBOARD SCANNING V 2.0
+Use keypad.h library to make the same system as in Exercise 3.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex4
+2. Create a file called logic.c and implement:
+
+   char get_key(void);
+     Wraps Keypad::getKey() — returns pressed key char or '\0' (NO_KEY) if none.
+     For desktop testing, reads from the internal sim state (see sim_set_key).
+
+   void process_key(char key);
+     Called when a key is detected. Prints the key value to serial output
+     (use printf() in the desktop version).
+
+   void sim_set_key(char key);
+     Test helper: sets which key is currently "pressed" in the simulation.
+     Pass '\0' to simulate no key pressed.
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Tests verify get_key() returns correct characters for all digits, hex letters,
+special keys, and no-key state. No Arduino or keypad.h library needed.

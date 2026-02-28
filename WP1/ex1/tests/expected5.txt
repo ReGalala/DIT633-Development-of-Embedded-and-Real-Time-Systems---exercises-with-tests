@@ -1,0 +1,4 @@
+Enter sentence 1: Enter sentence 2: Enter sentence 3: Enter sentence 4: Enter sentence 5: Enter number between 1 and 5: First
+Enter number between 1 and 5: Fifth
+Enter number between 1 and 5: Third
+Enter number between 1 and 5:

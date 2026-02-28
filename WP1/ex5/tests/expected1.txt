@@ -1,0 +1,7 @@
+0 xxxx
+1 xx
+2 xx
+3 x
+5 xx
+9 x
+12 xx

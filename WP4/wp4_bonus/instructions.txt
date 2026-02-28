@@ -1,0 +1,36 @@
+Write a program in C to print all permutations of a given string using pointers. The string should be provided as an argument to your program. The limit of the number of characters in the input is 10. The program should store all the permutations in a large array. 
+
+The code should be commented. 
+
+For the input
+
+permuter.exe abcd
+The expected output should be:
+
+All permutations of the string abcd are:  abdc  acbd  acdb  adcb  adbc  bacd  badc  bcad  bcda  bdca  bdac  cbad  cbda  cabd  cadb  cdab  cdba  dbca  dbac  dcba  dcab  dacb  dabc
+Please remember about the error handling and plagiarism check!
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named wp4_bonus
+2. Create a file called main.c implementing the permutation program:
+   - Takes exactly 1 command-line argument (the string to permute)
+   - String limit: max 10 characters (print error and exit non-zero if exceeded)
+   - Stores all permutations in a large array
+   - Prints all permutations to stdout
+   - Print error and exit non-zero if no argument given
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Test cases:
+   Test 1: ./permuter ab    → must contain "ab" and "ba"
+   Test 2: ./permuter abc   → must produce exactly 6 unique permutations
+   Test 3: ./permuter abcd  → must contain "abdc" and "dcba" (from instructions)
+   Test 4: ./permuter a     → must output something (single char = itself)
+   Test 5: ./permuter       → error (no argument)
+   Test 6: ./permuter abcdefghijk → error (11 chars, exceeds limit of 10)

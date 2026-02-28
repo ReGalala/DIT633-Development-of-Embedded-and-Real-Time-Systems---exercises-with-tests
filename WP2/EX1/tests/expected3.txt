@@ -1,0 +1,2 @@
+Enter starting x position (0-99): Enter starting y position (0-99): Enter instruction string (0 to quit): New position: (5, 7)
+Enter starting x position (0-99): 

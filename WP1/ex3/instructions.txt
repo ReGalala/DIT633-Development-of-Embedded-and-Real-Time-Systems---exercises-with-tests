@@ -1,0 +1,22 @@
+E XERCISE 3: G UESS THE NUMBER GAME
+You should develop a very simple game in which the computer creates a random integer number, between
+1..100, and the user then tries to guess the number. The program should work as specified below:
+- The computer creates a random number
+- The user guesses the number
+- The computer responds by printing one of the following:
+• You have guessed AA times and your guess is correct (if the user guesses correctly)
+• Your guess is too low or too high, depending on the mistake of the user
+- If wrong the user is asked for a new guess, this will continue until the guess is right or the number of
+guesses exceeds the value MAX_NUMBER.
+- After end of one round the user is asked for a new round or to finish.
+The program should only except guessed numbers in the range of 1 ...100.
+An option, but not a demand, is to secure that the program does not fail (crashes) if a user by accident inputs a
+number outside of the range or a character/string.
+
+********** IMPORTANT **************
+The test is adding a random number in the command line arguments so you have to make sure that this option works otherwise all tests will fail.
+
+to run the tests:
+* Navigate to the folder named ex3
+* To make the test script executable (only needed the first time): chmod +x run_test.sh 
+* run: ./run_test.sh

@@ -1,0 +1,37 @@
+EXERCISE 3: ADDRESSABLE LEDS
+Create a system based on Arduino Uno or Arduino Yun, which periodically measures one of the following:
+• Temperature
+• Sound (using sonic sensor), or
+• Light intensity
+Instead of using LEDs like in Exercise 1, you should use NeoPixel ring (addressable LEDs) to display the value
+based on the sensor. For example, the temperature based on the temperature sensor.
+Since the NeoPixel ring is a ring, you should indicate that you reached the limit of LEDs by adding one more,
+standard red LED. The red LED should be ON after all NeoPixel ring’s LEDs are ON.
+Optional: you can add speaker (Pizo) to make a sound in addition to turning ON the red LED.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex3
+2. Create a file called logic.c and implement:
+
+   int sensor_to_pixel_count(int value_pct);
+     Maps sensor reading (0-100%) to pixel count (0-RING_SIZE=12).
+     Formula: count = value_pct * RING_SIZE / 100 (floor)
+
+   int overflow_led_state(int pixel_count);
+     Returns 1 if pixel_count >= RING_SIZE (all pixels lit), 0 otherwise.
+
+   void apply_display(int pixel_count);
+     Sets:  sim_pixels = pixel_count
+            sim_overflow = overflow_led_state(pixel_count)
+            Also calls digitalWrite(RED_LED_PIN, ...) for the overflow LED.
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Tests: 23 checks including boundary %, overflow trigger, monotonicity,
+and full pipeline (sensor% → pixels + overflow). No board needed.

@@ -1,0 +1,22 @@
+# Solutions
+main.c
+done.txt
+
+# Compiled C binaries
+a.out
+main
+main.c
+encrypt
+guess
+bin2hec
+dec2bin
+rotor
+
+# macOS debug files
+*.dSYM
+
+# VSCode
+.vscode/
+
+# Other compiled files
+*.o

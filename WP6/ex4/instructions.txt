@@ -1,0 +1,36 @@
+EXERCISE 4: PULSE OXIMETER (INSTEAD FOR ONE OF THE EXERCISES 1,2, OR 3)
+In this exercise, you will develop a pulse oximeter and visualize the result using the multimeter and the serial
+port.
+You can use the following tutorial for the schematics of such a device: Interfacing MAX30100 Pulse Oximeter
+Sensor with Arduino (how2electronics.com)
+You can borrow the necessary components from the course responsible (I have one sensor) during the course.
+First come, first served).
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex4
+2. Create a file called logic.c and implement:
+
+   int classify_spo2(int spo2_pct);
+     >= 95%  → SPO2_NORMAL (0)
+     90-94%  → SPO2_WARNING (1)
+     < 90%   → SPO2_CRITICAL (2)
+
+   int classify_heartrate(int bpm);
+     60-100  → HR_NORMAL (0)
+     < 60    → HR_BRADYCARDIA (1)
+     > 100   → HR_TACHYCARDIA (2)
+
+   void format_reading(int spo2_pct, int bpm, char *buf, int buf_size);
+     Writes e.g. "SpO2: 98% BPM: 72" into buf.
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Tests (27): all SpO2 zones, all HR zones, format_reading output inspection,
+and combined status for normal and emergency readings.
+No MAX30100 sensor needed — tests the classification logic only.

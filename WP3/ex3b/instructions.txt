@@ -1,0 +1,73 @@
+EXERCISE 3: KEYBOARD SCANNING
+In TinkerCad you can connect such a simple keyboard (Figure) to Arduino Uno and then design a program that
+reds a pressed key number.
+The principle for the keyboard and reading a key.
+The keyboard is built up by four row connectors and four column connectors. At the 16 crosses between raw
+and column there is normally no electrical connection. At each cross there is a key and if a key is pressed there
+will be an electrical connection between the column and raw. (See figure below)
+The rows (row 1 to row 4) is possible to connect to anything via
+the four left bits in the flat connector. On the four right bits the
+four columns are possible to connect to anything.
+The keyboard can be connected to any of Arduino´s IO-ports.
+One possibility is to connect all 8 row/columns to Port D and
+configure the port D as 4 bit out/four bit in.
+If we chose this way of connecting the keyboard it will be a bit
+more tricky than necessary to develop the program for reading
+the keyboard. This is depending of the possibility to use the same
+physical IO-port as IN or OUT on bit level. We will also lose the
+possibility to use the serial monitor for printing out some control
+text.
+Instead we chose to connect the keyboard by connecting the
+rows to Arduino Port B (bit 0 – 3 ) and the Columns to Port D ( bit
+0 – 3 ) . By this we can use Port B as outport and Port D as inport.
+To ensure the level (electric) of the columns, when no key is pressed, you normally connect them to 5V via a
+resistor (so called “pull up resistor”). You can see this in the figure above.
+Your task:
+In Tinkercad you should design a new circuit as described
+above and shown in the figure to right. We will later expand
+the circuit so it´s good to design it as the figure shows.
+You should then, also in Tinkercad, develop a program
+reading the keyboard system above. The program should
+print out the key number in the serial monitor if a key is
+pressed. If no key is pressed there should be nothing printed
+out.
+The program structure should be as below. You should also
+use the predefined macros as in earlier exercises.
+You can use the function Serial.println() on the monitor.
+for printing
+------------------------------------------------------------------------
+- configure the IO ports
+- in an infinity loop
+Call a function checking if any key is pressed and if it
+should return it´s value.
+If a key was pressed print out the key value ( 0-9 ,
+A-F) on the serial monitor.
+Delay for one second.
+------------------------------------------------------------------------------
+Demonstrate for TA and hand in the solution as for exercise 4_4 .
+IMPORTANT! You are not allowed to use <keypad.h> library in this exercise!
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex3b
+2. Create a file called logic.c and implement:
+
+   int scan_keypad(void);
+     - For each row (0-3): drive that row's pin LOW, drive all other rows HIGH.
+     - Read each column pin (2-5). If a column reads LOW, a key is pressed.
+     - Return the corresponding key character ('0'-'9', 'A'-'D', '*', '#').
+     - Return NO_KEY (-1) if nothing is pressed.
+
+   void sim_press_key(int row, int col);
+     - Test helper: sets the internal state so that scan_keypad() detects the
+       key at (row, col) as pressed. Called from test_main.c only.
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Tests cover all 16 key positions, no-key state, and release/re-press.
+No Arduino board needed. harness.h (in WP3 folder) mocks all Arduino API calls.

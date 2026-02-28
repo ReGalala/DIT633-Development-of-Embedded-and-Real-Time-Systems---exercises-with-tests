@@ -1,0 +1,5 @@
+0 x
+3 xxx
+5 xx
+10 xxxx
+15 x

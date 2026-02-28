@@ -1,0 +1,3 @@
+Enter your guess (1-100): Please enter a valid number between 1 and 100.
+Enter your guess (1-100): You have guessed 1 times and your guess is correct
+Do you want to play again? (y/n):

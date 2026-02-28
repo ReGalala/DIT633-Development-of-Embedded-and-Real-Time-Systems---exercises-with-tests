@@ -1,0 +1,84 @@
+EXERCISE 1: PARKING ASSISTANCE SYSTEM
+You started a small start-up specializing in ultrasonic parking assistance systems for vehicles. A major Swedish
+truck company contacts you because too many truck drivers cause parking accidents when reversing into a
+parking spot. Therefore, they want you to design a new parking assistance system.
+The new parking assistance system contains an ultrasonic system as a sensor, a multipurpose processing unit, a
+head-up display with 4 red LEDs, and a speaker.
+The requirements for the system are as follows:
+• The system shall be able to detect an
+obstacle behind the vehicle with a
+maximum distance of 200 cm and a
+minimum distance of 25 cm.
+• The LEDs shall indicate how close an
+object is to the vehicle. All four LEDs
+shall be lighted when the obstacle is
+closer than 30 cm, and the first LED shall
+light when the object is closer than 200
+cm.
+• A tone from the speaker shall indicate
+how close an object is. The tone shall be
+activated when the object is closer than
+250 cm. The closer the object gets to the
+vehicle, the more “annoying” the tone
+shall become.
+• If the object is closer than 25 cm, all four LEDs shall blink, and the tone should become distinctively
+super annoying to indicate the immediate danger.
+• For better maintainability, each feature (i.e., UltraSonic distance detection, LED lights, and Speaker
+control) shall be controlled through individual functions.
+They ask you to prepare a small prototype demonstrating the concept to decide if they want to hire your
+company for this project. Your “hardware guy” has already prepared a prototype schematic; see Figure 4.
+Furthermore, your “hardware guy” reminds you that an ultrasonic sensor works by first sending out a ping,
+switching to listening, and waiting until an echo returns. She/he says something like this could work:
+- Set Pin to Output.
+- Write a zero to the output to clear the system. Wait 2 milliseconds.
+- Write a one to the output to send a ping. Wait for 10 milliseconds.
+- Write a zero to the output to stop sending the ping.
+- Set Pin to Input.
+- Listen to input if some echo returns. The time until the echo returns is related to the distance of the
+object from which the ping is reflected.
+FIGURE 1: PROTOTYPE DESIGN FOR AN ULTRASONIC BASED PARKING
+ASSISTANCE SYSTEM
+Your task is to build the system according to the proposed schematic and to develop the necessary software.
+TABLE 1: BILL OF MATERIALS FOR EXERCISE 1
+Component Description
+Ultrasonic Distance Sensor with 3 PINs1 Use the one with 3 pins, not the one with 4 pins. Connect
+Power and GND to 5V and GND of the Arduino. Connect Sig to
+IO Pin 7 of the Arduino.
+Piezo (Speaker) Connect to IO/Pin 9 via a 100 Ohm resistance and to GND.
+Mini Breadboard
+4x RED LEDs Connect the 4 LEDs, through 100 Ohm resistors, to IO Pins 2-
+5 of the Arduino.
+5x 100 Ohm resistors See above
+Arduino Uno
+(optional) LCD 2 rows x 16 characters For exercise 2.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex1
+2. Create a file called logic.c and implement:
+
+   float echo_to_distance(unsigned long echo_us);
+     Formula: distance_cm = echo_us / 58.0
+
+   int distance_to_led_count(float dist_cm);
+     > 200cm → 0, 101-200 → 1, 61-100 → 2, 31-60 → 3, <= 30 → 4
+
+   int tone_active(float dist_cm);
+     Returns 1 if dist_cm <= 250 (tone on), 0 otherwise.
+
+   int is_danger_zone(float dist_cm);
+     Returns 1 if dist_cm < 25 (all LEDs blink, panic tone), 0 otherwise.
+
+   void apply_leds(int count);
+     Sets pins 2-5: first `count` HIGH, rest LOW.
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Tests (30): echo formula, all LED thresholds, tone/danger boundaries,
+apply_leds() pin states, and full echo→distance→LED pipeline.
+No Arduino board needed — harness.h (WP3 folder) provides simulation.

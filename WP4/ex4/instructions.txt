@@ -1,0 +1,51 @@
+EXERCISE 4: SORTING LISTS
+Note: all sub tasks in this exercise (searching and sorting) should be implemented and tested in the same
+program.
+a) Write a function which, given an integer n, an array of integers and the size of the array, determines if n is in
+the array. If n is in the array, the function returns the index for the first position of n (in case of several) otherwise
+it returns -1.
+For testing this function, write a main program that tests the function with the help of an array initiated as
+below:
+int test[] = {1,2,34,5,67,3,23,12,13,10};
+The function declaration should be as follows:
+int search_number(int number, int tab[], int size);
+b) There are a lot of ways to sort an array. For example, we can use the bubble sort algorithm. It is not the
+fastest, but it is easy to understand and implement. So, write a function to sort an array of integers. The function
+should use the following algorithm:
+• Find the minimum value in the list.
+• Swap the minimum with the first in list.
+• Repeat this but exclude the previous minimum on top of the list and search only
+in the rest of the list.
+Use the following function declaration:
+void sort (int number, int tab []);
+Test the function by using in same program as a), and the same initiated array as above for the sub-task a). When
+you are done with sorting, print out the sorted array.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex4
+2. Create a file called main.c implementing both:
+   a) int search_number(int number, int tab[], int size);
+      - Returns the first index where number is found, or -1 if not found.
+      - Use the fixed array: int test[] = {1,2,34,5,67,3,23,12,13,10};
+      - Read the search number from stdin and print the result.
+      - Output format:  "X found at index N"  or  "X not found"
+
+   b) void sort(int number, int tab[]);
+      - Selection sort: find min, swap with front, repeat for rest.
+      - After sorting, print the sorted array space-separated on one line.
+      - When input is 0 (or sentinel), run sort and print. No search.
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Test array: {1,2,34,5,67,3,23,12,13,10}
+   Test 1: search 34  → "34 found at index 2"
+   Test 2: search 99  → "99 not found"
+   Test 3: search  1  → "1 found at index 0"
+   Test 4: sort+print → "1 2 3 5 10 12 13 23 34 67"
+   Test 5: search 10  → "10 found at index 9"

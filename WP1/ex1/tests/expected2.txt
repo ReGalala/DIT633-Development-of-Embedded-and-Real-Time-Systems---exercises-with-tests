@@ -1,0 +1,3 @@
+Enter sentence 1: Enter sentence 2: Already entered. Enter a different sentence:
+Enter sentence 2: Enter sentence 3: Enter sentence 4: Enter sentence 5: Enter number between 1 and 5: Hello
+Enter number between 1 and 5:

@@ -1,0 +1,29 @@
+EXERCISE 2: ANALOG TIMER
+Create a system based on Arduino Uno or Arduino Yun which implements an analog timer (seconds only). You
+should use a motor module to move (Micro Servo in TinkerCad).
+At the same time as the motor moves, the program should send the time to the serial port.
+You should use the interrupts on timer for this exercise.
+Optional: you can use a second servo to measure minutes, just like in an analog timer with minutes and seconds.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex2
+2. Create a file called logic.c and implement:
+
+   int seconds_to_angle(int seconds);
+     Maps 0-59 seconds to 0-180 degrees linearly.
+     Formula: angle = seconds * 180 / 59
+
+   void format_time(int total_seconds, char *buf, int buf_size);
+     Formats total_seconds as "MM:SS" string into buf.
+     Example: 65 → "01:05"
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Tests verify angle at 0s/59s/midpoints, monotonicity, bounds [0-180],
+and format_time for "00:00", "00:59", "01:00", "01:05". No board needed.

@@ -1,0 +1,25 @@
+EXERCISE 1: SET-UP
+Create a simple system in Arduino Uno, which will use one LED to blink periodically, e.g. once a second. Add one
+more LED and a button. The second LED should be on when the button is pressed, and off, when the button is
+not pressed.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex1
+2. Create a file called logic.c and implement:
+
+   void update_leds(unsigned long now_ms, int button,
+                    int *led1, int *led2, unsigned long *last_toggle);
+   - led1 toggles every time (now_ms - *last_toggle) >= 1000
+   - led2 is set equal to button (1=ON, 0=OFF)
+   - update *last_toggle on each toggle
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Tests (18): (a) LED1 blink timing, (b) LED2 button tracking, (c) both simultaneously.
+No Arduino board needed — harness.h (WP3 folder) provides Arduino simulation.

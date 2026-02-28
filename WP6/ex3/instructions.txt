@@ -1,0 +1,65 @@
+EXERCISE 3: STARGATE
+You started a small start-up company specialised in software for light effects on film sets. A major Hollywood
+studio producing a new franchise of the popular sci-fi series “Stargate” contacts you, because they want new
+cool light effects when the Stargate is dialling out to other planets. To achieve the light effect, the Stargate is
+equipped with 24 individually addressable RGB LEDs as depicted in Figure 5. A Stargate address contains 7 digits,
+and only a handful of addresses lead to a successful Stargate connection between planets. A list of correct
+addresses will be provided.
+FIGURE 2: SETUP OF LIGHTNING SYSTEM FOR THE STARGATE
+Your task is to set up a prototype, as shown in Figure 5. You will be provided with a code template. Complete
+the template such that the following requirements are fulfilled:
+• A Stargate address contains 7 digits. All 7 digits are entered at once.
+• As soon as all seven digits are entered, the Stargate starts dialing. Create a fancy light effect that shows
+that the gate is dialing2
+. For example, let a light spin around the LED ring, change color, or any other
+fancy animation you can think of.
+• After a few seconds (2-3), the first digit “locks into” the Stargate. Locking in means that two LEDs start
+lighting constantly, indicating that the Stargate accepted that digit (see Figure 6).
+• The dialing animation continues for the second digit. Again, after 2-3 seconds, the second digit “locks
+into” the Stargate. Now, four LEDs at the respective positions light constantly.
+• Dialing and locking in continues until 6 digits are locked into the Stargate.
+• The seventh digit (two LEDs on top of the Stargate) only locks in if the entered address is in the list of
+valid addresses.
+• If the entered address is invalid, an “error animation” (like all LEDs blinking red or something cool you
+can think of) occurs instead of locking in the 7th digit.
+FIGURE 3: LEDS INDICATING SUCCESSFUL "LOCKING IN" OF ADDRESS DIGITS
+TABLE 2: BILL OF MATERIALS FOR PROJECT 3
+Component Description
+Keypad 4x4 Connected to IO/Pins 4-11 of the Arduino, similar to the
+previous Work Packages.
+NeoPixel Ring 24 Connect, through a 470 Ohm resistance, to Arduino IO port 2.
+Connect to 5 V power.
+Arduino
+5x 470 Ohm resistors 4 are used to prevent bounce back of Keypad, one is used to
+protect the circuitry of the Neopixel ring.
+Arduino Uno
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex3
+2. Create a file called logic.c and implement:
+
+   int is_valid_address(const int digits[], int len);
+     Returns 1 if the 7-digit array matches a known valid address, 0 otherwise.
+     Valid addresses to include: {1,2,3,4,5,6,7}, {7,6,5,4,3,2,1}, {1,3,5,7,2,4,6}
+
+   int leds_locked_for_digit(int digit_num);
+     Returns digit_num * 2  (2 LEDs per locked digit, max 14 for 7 digits)
+
+   int keypad_to_digit(char key);
+     '1'-'9' → 1-9,  'A'→10, 'B'→11, 'C'→12, 'D'→13, '*'→14, '0'→15, '#'→16
+     Other keys → -1
+
+   int address_complete(int digits_entered);
+     Returns 1 if digits_entered >= 7, 0 otherwise.
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Tests (27): 3 valid / 3 invalid addresses, LED locking 0-7 digits,
+full keypad mapping, address_complete boundary.
+No Arduino or NeoPixel library needed — harness.h (WP3) provides simulation.

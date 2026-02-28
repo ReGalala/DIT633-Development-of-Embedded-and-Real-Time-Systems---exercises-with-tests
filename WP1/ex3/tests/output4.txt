@@ -1,0 +1,7 @@
+Enter your guess (1-100): Your guess is too low
+Enter your guess (1-100): Your guess is too low
+Enter your guess (1-100): Your guess is too low
+Enter your guess (1-100): Your guess is too low
+Enter your guess (1-100): Your guess is too low
+Enter your guess (1-100): You have guessed 6 times and your guess is correct
+Do you want to play again? (y/n):

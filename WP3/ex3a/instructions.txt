@@ -1,0 +1,37 @@
+EXERCISE 3: TEMPERATURE METER V 2.0
+In this exercise you should add the display of the temperature to your temperature meter and use analog
+conversion of the temperature meter.
+The main idea is that the main-loop in the program, with short delay (500ms), checks the temperature by reading
+the input voltage on AD – input A0 - calculates the corresponding temperature and print it on the serial monitor.
+AD converter with 10 bits resolution. You can use the Arduino IDE:s
+function (analogRead()) to read A0. Calculate the temperature using
+this formula:
+Temperature (°C) = (VOUT – 500) / 10
+You should add Multimeter to be able to check the printed temperature
+for a certain in-voltage.
+The main program should periodically check the temperature, write it
+to the multimeter and to the serial port (to display in TinkerCad’s serial
+output).
+Examination : Demonstrate for a TA and write the examination code in
+the program head. Copy the program to the same document as exercise nr 5.1.
+IMPORTANT! You are not allowed to use <DHT.h> library for this exercise.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex3a
+2. Create a file called logic.c and implement:
+
+   float adc_to_temp(int adc_value);
+     Formula (from instructions):
+       VOUT (mV) = adc_value * 5000.0 / 1024.0
+       Temperature (°C) = (VOUT - 500.0) / 10.0
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+The tests verify accuracy at known ADC values, monotonicity (higher ADC =
+higher temperature), and the 0°C zero-crossing. No board needed.

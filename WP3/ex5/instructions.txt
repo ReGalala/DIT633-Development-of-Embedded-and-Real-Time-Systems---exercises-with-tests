@@ -1,0 +1,31 @@
+EXERCISE 5: POINTERS AND ARRAYS
+Write a program that creates an array of integers, array[MAX], and then fill it with MAX number of random
+integers from 1 to 99. Let then the program prints out the following:
+The value of the address of the array (pointer) is: xxxxxxxxxx
+First integer in the array is (array[0]): xxxxxxxxxx
+The last integer in the array is: xxxxxxxxxx
+The size of an integer (number of bytes) is: xxxxxxxxx
+The size of the whole array in bytes is: xxxxxxxxx
+The program shall then, by use of a pointer, print out each integer value and then print the value multiplied by
+two.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex5
+2. Create a file called main.c and implement the full program as described above.
+   Use srand(42) as the random seed so the tests can verify exact output values.
+
+   With srand(42) and MAX=5, the array will be: {25, 38, 36, 3, 84}
+   - array[0] = 25, last element = 84
+   - sizeof(int) = 4, total array = 20 bytes
+   - Doubled values: 50, 76, 72, 6, 168
+
+3. Also place the provided test_main.c in the same folder (it uses srand(42)
+   and the same output format — it is compiled separately by run_test.sh).
+
+4. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+5. Run the tests:
+   ./run_test.sh

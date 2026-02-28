@@ -1,0 +1,20 @@
+EXERCISE 1: ROBOT
+Implement a control program for a robot. The program asks for the robot's starting position (x, y coordinates,
+ranging between 0-99) and for a string of characters 'm' and 't', where m stands for move one step in current
+direction and t for turn of direction as below.
+move: means that the robot takes one step in the current direction.
+turn: means that the robot turns 90 degrees clockwise.
+The start direction is always north for the robot.
+The program performs instructions from strings provided by the user, one by one. When all instructions have
+been executed the robot stops and the program prints out the new position of the robot. The program then asks
+for new starting position and the string of characters. The process repeats until the program encounters a
+dedicated end character (you can define it).
+Implement the functions move() and turn() as two void functions and use a pointer parameters as arguments so
+that the function can update the robot position which is a variable in the main function (calling function).
+Use enum and a record of type ROBOT as below for the robot’s position and direction.
+enum DIRECTION {N,O,S,W};
+typedef struct {
+int xpos;
+int ypos;
+enum DIRECTION dir;
+} ROBOT;

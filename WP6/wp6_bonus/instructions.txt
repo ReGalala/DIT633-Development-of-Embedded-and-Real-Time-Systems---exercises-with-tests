@@ -1,0 +1,41 @@
+Write a program in C that reads 5 strings from a console, stores them in an array and finds the shortest string in the array.
+
+ 
+
+The program should contain a function that takes as parameter the array, find the shortest string, remove it and return the array that is shorter by one element. 
+
+ 
+
+The program should read the strings from the console. 
+
+ 
+
+The program should have a separate function for finding and removing the string. 
+
+ 
+
+The program should write the string that has been removed to the console. The program should also write all elements of the array before and after removal of the shortest string.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named wp6_bonus
+2. Create a file called main.c implementing:
+   - Read exactly 5 strings from stdin (one per line, max ~100 chars each)
+   - Print all 5 strings (the "before" list)
+   - Find and remove the shortest string (if tie, remove the first one found)
+   - Print the removed string
+   - Print the remaining 4 strings (the "after" list)
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Test cases (shortest string in each):
+   input1: "a"       (single char, first position)
+   input2: "hi"      (2 chars, last position)
+   input3: "cat"     (3 chars, middle position)
+   input4: "hello"   (all 5 strings same length — remove first)
+   input5: "ab"      (2 chars, first position)

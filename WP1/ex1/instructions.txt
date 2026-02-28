@@ -1,0 +1,17 @@
+E XERCISE 1: IF - STATEMENTS
+Write a program that reads in five different sentences from a keyboard, these sentences should be max 30
+characters long.
+Once it has read the sentences, it should ask for an integer number between 1 and 5 from the keyboard and
+print out one of these five sentences on the console depending on what number was entered. The program
+should check that the sentences are unique.
+The program continues to ask for a new number and exits if number isn ́t in the interval 1 to 5.
+
+
+to run the tests:
+
+* Navigate to the folder named ex1
+* To make the test script executable (only needed the first time): chmod +x run_test.sh 
+* run: ./run_test.sh
+
+
+

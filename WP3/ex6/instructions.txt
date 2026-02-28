@@ -1,0 +1,36 @@
+EXERCISE 6: ARRAYS AND FILES
+Write a program that reads in a string with a maximum of 20 characters from the keyboard and stores the string
+in a local string variable.
+Copy the string to another string by using:
+a) The library function strcpy(..)
+b) Your own function void copyString(…) not using any library function.
+Main program ends by printing out the copied string in the console.
+The program should be able to both read in from keyboard or from a text file ‘myfile.txt’ containing one string
+of characters. You create this file with notepad or any other text editor. The reading from the text file should be
+done by redirect the readings from command line when program execution starts as follows: Exerc_2_1 <
+myfile.txt
+Where Exerc_2_1 is the filename of the compiled program. You shall not use standard file managing by opening
+the file and the read from it.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex6
+2. Create a file called main.c implementing:
+   - Reading a string (max 20 chars) from stdin
+   - Copying it with strcpy() into one variable
+   - Copying it again with your own copyString() function
+   - Printing the copied string to stdout
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+The tests redirect input from tests/input1-4.txt (simulating "Exerc < myfile.txt")
+and check that the copied string appears in the output. Test strings:
+   input1: "Hello world"
+   input2: "EmbeddedSystems"   (15 chars)
+   input3: "A"                 (single char)
+   input4: "TwentyCharactersLong"  (exactly 20 chars, max)

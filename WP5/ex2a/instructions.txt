@@ -1,0 +1,42 @@
+EXERCISE 2: TEMPERATURE METER
+Create a system based on Arduino Uno or Arduino Yun, which measures the temperature and lids the LEDs. You
+should use 5 LEDs for the temperature measurement. The LEDs should be turned on depending on the
+temperature – e.g. for 0-10 degrees Celsius, 1 LED is turned on; for 11-20, 2 LEDs are turned on, and so on.
+You should define for which temperature range the LEDs should be turned on, these should be provided as
+variables.
+You should check for the temperature periodically, using interrupts or delay(). The period should be defined
+in the code.
+Your task is to:
+• Create a board
+o with the right number of LEDs
+o with the right wiring to prevent damage to components
+o use different colors for the LEDs for the different temperature intervals
+• Write the code
+o Using the definitions (#define) whenever needed.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex2a
+2. Create a file called logic.c and implement:
+
+   int temp_to_led_count(float temp_c);
+     Maps temperature to 0-5 LEDs using thresholds from logic.h:
+       temp < 0°C         → 0 LEDs
+       0°C – THRESH_1     → 1 LED   (default: 0-9°C)
+       THRESH_1 – THRESH_2 → 2 LEDs (default: 10-19°C)
+       THRESH_2 – THRESH_3 → 3 LEDs (default: 20-29°C)
+       THRESH_3 – THRESH_4 → 4 LEDs (default: 30-39°C)
+       >= THRESH_4        → 5 LEDs  (default: >=40°C)
+
+   void apply_leds(int count);
+     Sets LED pins 8-12: first `count` pins HIGH, rest LOW.
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Tests (22): all threshold boundaries, pin states, and full temp→pin pipeline.
+No board needed — harness.h (WP3 folder) provides Arduino simulation.

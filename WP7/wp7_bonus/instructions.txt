@@ -1,0 +1,35 @@
+Write a program for calculating and storing Fobonacci sequences. 
+
+The program should take one argument - the Fibonacci number - and then generate the correct Fibonacci sequence (wikipedia site about Fibonacci sequenceLinks to an external site.). 
+
+The program should store all Fibonacci numbers as a linked list and use the elements in the list to calculate the numbers. For example when calculating the fourth number (3), the program should take the third number (2) and the second number (1) from the list. Recursion is NOT allowed. 
+
+The program should write out the number, for example:
+
+Input: main.exe 5
+
+Output: 3
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named wp7_bonus
+2. Create a file called main.c implementing:
+   - Accepts exactly 1 command-line argument N (positive integer)
+   - Generates the Fibonacci sequence using a linked list (no recursion):
+       Each node stores one Fibonacci number.
+       To compute F[k], fetch F[k-2] and F[k-1] from the list.
+   - Outputs the N-th Fibonacci number (input N=5 → output 3)
+   - Prints error and exits non-zero for invalid input:
+       no argument, too many arguments, non-numeric, N<=0
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Fibonacci sequence (input N → output):
+   N=1→0  N=2→1  N=3→1  N=4→2  N=5→3  N=6→5  N=7→8
+   N=8→13  N=9→21  N=10→34  N=11→55
+Error cases: no arg, too many args, "abc", N=-1, N=0

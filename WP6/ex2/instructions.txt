@@ -1,0 +1,42 @@
+EXERCISE 2: PARKING SENSOR SYSTEM WITH TWO ARDUINO BOARDS
+You have probably realized that the setup with one Arduino board for the parking sensor is quite complex and
+quickly reaches the computation limits. The same processor must handle the ultrasonic distance (echo) sensor,
+processing the signals and actuating the LEDs.
+In this exercise, you must separate the sensing functions from the actuating ones. For this setup, you should use
+two Arduino boards.
+Sensing Arduino: The sensing Arduino should be connected to the Ultrasonic Distance Sensor. It should process
+the signal and send the distance information to the Actuating Arduino as an integer value.
+Actuating Arduino: The actuating Arduino should be connected to the LEDs and Piezo (Speaker). It should receive
+the distance from the sensing Arduino. Optional: you can use the 2 rows LCD screen to display the distance
+obtained from the sensing Arduino.
+Communication: Arduino boards should communicate using the serial port – pins 0 (Rx) and 1 (Tx).
+1 If you cannot get hold of the 3-pin echo sensor, you can use a 4-pin sensor instead, but you must change the
+schematics.
+
+
+TO RUN THE TESTS:
+
+1. Navigate to the folder named ex2
+2. Create a file called logic.c and implement both sides:
+
+   SENSING SIDE:
+   float echo_to_distance(unsigned long echo_us);  → echo_us / 58.0
+   void serialize_distance(float dist_cm, char *buf, int buf_size);
+     → writes integer distance as decimal string, e.g. "123"
+
+   ACTUATING SIDE (receives serial string, same logic as EX1):
+   int parse_distance(const char *serial_data);  → "123" → 123
+   int distance_to_led_count(float dist_cm);
+   int tone_active(float dist_cm);
+   int is_danger_zone(float dist_cm);
+   void apply_leds(int count);
+
+3. Make the script executable (only needed the first time):
+   chmod +x run_test.sh
+
+4. Run the tests:
+   ./run_test.sh
+
+Tests (22): sensing side (echo→cm, serialization), actuating side (parsing,
+LED/tone/danger logic), and full serial round-trip.
+No Arduino board needed — harness.h (WP3 folder) provides simulation.
